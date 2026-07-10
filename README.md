@@ -134,19 +134,7 @@ forge test -vvv
 Load `.env`, then run the script with broadcast and verification:
 
 ```bash
-
-source .env
-
-forge script script/HalfTimeShowScript.s.sol:DeployScript \
-  --rpc-url sepolia \
-  --private-key $PRIVATE_KEY \
-  --broadcast \
-  --verify \
-  -vvvv
-
-source .env
-
-forge script script/Deploy.s.sol:DeployScript \
+source .env &&forge script script/Deploy.s.sol:DeployScript \
   --rpc-url sepolia \
   --private-key $PRIVATE_KEY \
   --broadcast \
@@ -160,15 +148,13 @@ The `--rpc-url sepolia` resolves via the `[rpc_endpoints]` entry in `foundry.tom
 ### Dry run (no broadcast)
 
 ```bash
-source .env
-forge script script/Deploy.s.sol:DeployScript --rpc-url sepolia -vvvv
+source .env && forge script script/Deploy.s.sol:DeployScript --rpc-url sepolia -vvvv
 ```
 
 For a local **anvil** deployment (StableEUR + LoanFactory + one sample Fixed loan):
 
 ```bash
-anvil &
-forge script script/Deploy.s.sol:DeployScript \
+anvil && forge script script/Deploy.s.sol:DeployScript \
   --rpc-url http://127.0.0.1:8545 \
   --private-key $PRIVATE_KEY \
   --broadcast
@@ -177,10 +163,13 @@ forge script script/Deploy.s.sol:DeployScript \
 For the partial-repayment demo (StableEUR + new LoanFactory + P0 in 3 installments + P1 in 2 installments, includes an overpayment guard check):
 
 ```bash
-anvil &
-forge script script/PartialRepayDemoScript.s.sol:PartialRepayDemoScript \
-  --rpc-url http://127.0.0.1:8545 \
-  --broadcast
+
+source .env && anvil && forge script script/PartialRepayDemo.s.sol:PartialRepayDemoScript \
+--rpc-url sepolia \
+--private-key $HALFTIME_PK_DEPLOYER \
+--broadcast \
+--verify \
+-vvv
 ```
 
 Required env vars for both anvil scripts: `HALFTIME_PK_ORIGINATOR`, `HALFTIME_PK_BORROWER`, `HALFTIME_PK_INVESTOR_1`.
